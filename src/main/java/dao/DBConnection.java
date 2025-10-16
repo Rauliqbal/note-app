@@ -1,5 +1,5 @@
 
-package com.azuracoder.dao;
+package dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -17,7 +17,7 @@ public class DBConnection {
     public static Connection getConnection() {
         Connection conn = null;
         try {
-            Class.forName("org.postgres.Driver");
+            Class.forName("org.postgresql.Driver");
             conn = DriverManager.getConnection(URL,USER,PASSWORD);
         } catch (ClassNotFoundException | SQLException e) {
             e.printStackTrace();

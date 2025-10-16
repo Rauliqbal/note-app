@@ -1,4 +1,4 @@
-package com.azuracoder.model;
+package model;
 
 /**
  *
