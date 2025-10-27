@@ -9,10 +9,9 @@ public class Note {
     private String title;
     private String content;
 
-    public Note() {
-    }
+    public Note() {}
 
-    public Note(int id, String name, String content) {
+    public Note(int id, String title, String content) {
         this.id = id;
         this.title = title;
         this.content = content;
@@ -20,7 +19,7 @@ public class Note {
     
     //    Getter & Setter
     
-    public int getInt() {
+    public int getId() {
         return id;
     }
     public void setId(int id) {

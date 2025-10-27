@@ -34,7 +34,7 @@
                             <td class="px-4 py-2">${note.content}</td>
                             <td class="px-4 py-2 space-x-2">
                                 <a href="edit?id=${note.id}" class="text-white bg-yellow-500 px-2 py-1 rounded hover:bg-yellow-600">Edit</a>
-                                <a href="delete?id=${note.id}" class="text-white bg-red-500 px-2 py-1 rounded hover:bg-red-600">Delete</a>
+<!--                                <a href="delete?id=${note.id}" class="text-white bg-red-500 px-2 py-1 rounded hover:bg-red-600">Delete</a>-->
                             </td>
                         </tr>
                     </c:forEach>

@@ -28,7 +28,7 @@ public class NoteListServlet extends HttpServlet {
         List<Note> notes = noteDAO.getAll();
         
         request.setAttribute("notes", notes);
-        request.getRequestDispatcher("index.jsp").forward(request, response);
+        request.getRequestDispatcher("notes.jsp").forward(request, response);
         
     }
 }

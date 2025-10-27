@@ -20,13 +20,9 @@ import model.Note;
 @WebServlet(name = "NoteAddServlet", urlPatterns = {"/add"})
 public class NoteAddServlet extends HttpServlet {
 
-    private NoteDAO noteDAO;
+    private NoteDAO noteDAO = new NoteDAO();
 
     @Override
-    public void init() {
-        noteDAO = new NoteDAO();
-    }
-
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         request.getRequestDispatcher("add.jsp").forward(request, response);
     }

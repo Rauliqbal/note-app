@@ -8,11 +8,12 @@
     <name>note-java-1.0-SNAPSHOT</name>
     
     <properties>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
-        <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
+        <!-- Target Java 21 (latest LTS) -->
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <failOnMissingWebXml>false</failOnMissingWebXml>
+        <!-- Keep Jakarta EE 8 dependency as provided by target runtime; consider upgrading to Jakarta EE 10 if you migrate to Jakarta 10 containers later -->
         <jakartaee>8.0.0</jakartaee>
     </properties>
     
@@ -52,13 +53,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.1</version>
+                <version>3.11.0</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                    <compilerArguments>
-                        <endorseddirs>${endorsed.dir}</endorseddirs>
-                    </compilerArguments>
+                    <release>17</release>
+                    <!-- Use enable-preview if you rely on preview features (not enabled here) -->
                 </configuration>
             </plugin>
             <plugin>
@@ -72,7 +70,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
-                <version>2.6</version>
+                <version>3.5.0</version>
                 <executions>
                     <execution>
                         <phase>validate</phase>
@@ -80,7 +78,8 @@
                             <goal>copy</goal>
                         </goals>
                         <configuration>
-                            <outputDirectory>${endorsed.dir}</outputDirectory>
+                            <!-- endorsed mechanism removed for Java 9+; copy to target/classes if needed by container -->
+                            <outputDirectory>${project.build.directory}/classes</outputDirectory>
                             <silent>true</silent>
                             <artifactItems>
                                 <artifactItem>
